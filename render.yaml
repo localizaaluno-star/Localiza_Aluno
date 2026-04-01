@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: localiza-se-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: "*"
+      # Uncomment and set if you use Render Postgres instead of SQLite:
+      # - key: DATABASE_URL
+      #   fromDatabase:
+      #     name: localiza-db
+      #     property: connectionString
